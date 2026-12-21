@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_KEY: key } = import.meta.env;
 export const demo = import.meta.env.DEV && !url && !key;
 export const client = url && key ? createClient(url, key) : null;
-const seed = [
+export const examples = [
   [
     "교토의 골목을 걷다",
     "일본 교토",
@@ -18,7 +18,7 @@ const seed = [
     "센 강변에서 사 온 빵을 나눠 먹었다.",
   ],
   [
-    "파도 소리와 함께한 여름",
+    "파도 소리로 깬 아침",
     "하와이 오아후",
     "jeju",
     "2025-07-05",
@@ -43,7 +43,8 @@ const seed = [
 export async function trips(action, id, values) {
   if (demo) {
     const rows =
-      JSON.parse(localStorage.getItem("triplog-v1") ?? "null") ?? seed;
+      JSON.parse(localStorage.getItem("triplog-v1") ?? "null") ??
+      structuredClone(examples);
     if (action === "list") return rows;
     let row = rows.find((b) => b.id === id);
     if (action === "get") return row;

@@ -353,3 +353,142 @@ em {
     animation: none;
   }
 }
+body {
+  background: #f3f9fd;
+  color: #082e4d;
+}
+.logo,
+.active,
+strong,
+small svg {
+  color: #0269bf;
+}
+.btn {
+  background: #0069bb;
+}
+.guest {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+nav .guest a {
+  order: 0;
+  flex-basis: auto;
+  white-space: nowrap;
+}
+.hero {
+  background:
+    linear-gradient(100deg, #002e59e8, #01518c66 60%, #0079ba16),
+    url(/ocean.jpg) center 55% / cover;
+}
+.welcome .hero {
+  padding: 46px 5%;
+}
+.welcome b,
+.start,
+.welcome h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.welcome b {
+  color: #c3f5ff;
+  letter-spacing: 1.8px;
+  font-size: 11px;
+}
+.welcome b svg {
+  width: 26px;
+  height: 26px;
+}
+.welcome h1 {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.25;
+  margin: 20px 0 12px;
+}
+.welcome .hero p {
+  margin: 0 0 24px;
+  word-break: keep-all;
+}
+.start {
+  background: white;
+  color: #005d9c;
+  width: fit-content;
+  padding: 12px 19px;
+  border-radius: 30px;
+  font-size: 15px;
+}
+.welcome .bar span {
+  color: #006293;
+  background: #daf2ff;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.welcome article button {
+  display: block;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.welcome h3 {
+  justify-content: space-between;
+}
+.welcome h3 svg {
+  color: #0076bd;
+}
+.welcome article p {
+  margin: 0;
+  color: #47647a;
+  font-size: 14px;
+}
+.welcome .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.welcome article img {
+  aspect-ratio: 1.3;
+}
+.welcome .caption {
+  padding: 18px;
+}
+dialog {
+  border: none;
+  padding: 0;
+  width: min(540px, 92vw);
+  border-radius: 18px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #00182fc2;
+}
+dialog h2 {
+  margin-top: 14px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1050px) {
+  .welcome .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 590px) {
+  .welcome .grid {
+    grid-template-columns: 1fr;
+  }
+  .guest {
+    gap: 12px;
+  }
+  .welcome .hero {
+    padding: 32px 20px;
+  }
+  .welcome article img {
+    aspect-ratio: 1.7;
+  }
+  .welcome .bar h2 {
+    width: auto;
+    font-size: 20px;
+  }
+}
+.welcome article h3 { font-size: 18px; word-break: keep-all; }

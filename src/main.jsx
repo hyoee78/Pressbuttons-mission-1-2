@@ -1,3 +1,4 @@
+import Welcome from "./pages/Welcome";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -33,7 +34,7 @@ function Header() {
   async function logout() {
     try {
       if (demo) {
-        sessionStorage.setItem("out", "1");
+        sessionStorage.removeItem("demo");
         set(null);
       } else {
         const { error } = await client.auth.signOut({ scope: "local" });
@@ -65,6 +66,14 @@ function Header() {
             </button>
           </>
         )}
+        {!user && (
+          <div className="guest">
+            <Link to="/login">로그인</Link>
+            <Link className="btn" to="/signup">
+              회원가입
+            </Link>
+          </div>
+        )}
       </nav>
       {error && <em>{error}</em>}
     </header>
@@ -74,7 +83,7 @@ function App() {
   const location = useLocation();
   const [user, set] = useState(() =>
     demo
-      ? sessionStorage.out
+      ? !sessionStorage.demo
         ? null
         : { id: "demo" }
       : client
@@ -102,7 +111,24 @@ function App() {
               ) : (
                 <Login
                   enter={() => {
-                    sessionStorage.removeItem("out");
+                    sessionStorage.setItem("demo", "1");
+                    set({ id: "demo" });
+                  }}
+                />
+              )
+            }
+          />
+          <Route path="/" element={user ? <List /> : <Welcome />} />
+          <Route
+            path="/signup"
+            element={
+              user ? (
+                <Navigate to="/" replace />
+              ) : (
+                <Login
+                  initialSignup
+                  enter={() => {
+                    sessionStorage.setItem("demo", "1");
                     set({ id: "demo" });
                   }}
                 />
@@ -110,7 +136,6 @@ function App() {
             }
           />
           <Route element={<Protected />}>
-            <Route path="/" element={<List />} />
             <Route path="/favorites" element={<List favorites />} />
             <Route path="/trips/new" element={<Form />} />
             <Route path="/trips/:id" element={<Entry />} />

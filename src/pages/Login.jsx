@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { client, demo } from "../lib/trips";
 import { Button, Field, Message } from "../components/UI";
-export default function Login({ enter }) {
+export default function Login({ enter, initialSignup = false }) {
   const [email, setEmail] = useState(""),
     [password, setPassword] = useState(""),
-    [signup, mode] = useState(false),
+    [signup, mode] = useState(initialSignup),
     [busy, wait] = useState(false),
     [message, show] = useState("");
   async function submit(e) {

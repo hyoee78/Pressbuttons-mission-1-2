@@ -31,7 +31,7 @@ GitHub 저장소를 Vite 프로젝트로 가져와 Production 환경변수에 �
 
 React 18, React Router 6, Vite 6, JavaScript, CSS, Lucide React, Supabase Auth와 PostgreSQL을 사용합니다.
 
-- src/main.jsx에서 Auth Context로 세션을 공유합니다. /login 이외의 여행 화면은 인증이 필요합니다. 잘못된 주소에는 404를 표시합니다.
+- src/main.jsx에서 Auth Context로 세션을 공유합니다. 비로그인 홈에서는 정적 예시만 열람할 수 있습니다. /login과 /signup에서 인증하면 홈에 개인 기록이 표시됩니다. 잘못된 주소에는 404를 표시합니다.
 - src/pages/List.jsx에서 / 및 /favorites를 처리합니다. 검색어와 정렬 순서를 부모 상태로 두고 useMemo로 표시 목록을 계산합니다. Card는 props로 받은 기록을 보여주고 클릭을 부모 콜백으로 전달합니다.
 - src/pages/Entry.jsx에서 /trips/new와 /trips/:id/edit가 Form을 공유합니다. 입력이 바뀌면 필드 상태를 갱신하고 제출 시 검증합니다. 저장 중 버튼을 잠그고 성공하면 /trips/:id로 이동합니다.
 - src/hooks/useTrips.js에서 id 또는 재시도 횟수가 달라지면 useEffect로 다시 조회합니다. 정리 함수가 이전 응답의 반영을 막습니다.
@@ -45,3 +45,4 @@ React 18, React Router 6, Vite 6, JavaScript, CSS, Lucide React, Supabase Auth�
 4. 원 계정에서 삭제 후 목록을 다시 확인합니다. 네트워크를 차단해 오류를 확인하고 연결 후 재시도합니다.
 
 예시 사진은 Unsplash에서 가져왔습니다. [교토](https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e), [파리](https://images.unsplash.com/photo-1502602898657-3e91760cbb34), [바다](https://images.unsplash.com/photo-1507525428034-b723cf961d3e), [호수](https://images.unsplash.com/photo-1470770841072-f978cf4d019e)
+[메인 파도 사진](https://images.unsplash.com/photo-1518837695005-2083093ee35b)
