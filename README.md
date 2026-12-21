@@ -1,5 +1,8 @@
 # Pressbuttons-mission-1-2 · Triplog
 
+[Triplog 열기](https://triplog-hyoee78.luckyaudio.chatgpt.site) · [GitHub 저장소](https://github.com/hyoee78/Pressbuttons-mission-1-2)
+
+
 여행지와 여행 날짜, 사진 주소, 이야기를 저장하는 개인 여행 일지입니다. 제목과 장소로 검색하고 하트로 여행을 모아 볼 수 있습니다.
 
 ## 실행

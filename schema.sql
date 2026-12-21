@@ -8,6 +8,8 @@ create table public.trips (
  created_at timestamptz not null default now()
 );
 alter table public.trips enable row level security;
+revoke all on public.trips from anon, authenticated;
+create index trips_owner_date on public.trips(owner, traveled desc);
 grant select,insert,update,delete on public.trips to authenticated;
 create policy own_trips on public.trips for all to authenticated
-using(owner = auth.uid()) with check(owner = auth.uid());
+using(owner = (select auth.uid())) with check(owner = (select auth.uid()));
